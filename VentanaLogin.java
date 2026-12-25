@@ -74,9 +74,14 @@ public class VentanaLogin extends JFrame implements ActionListener{
 
             // Validación base: admin / admin
             if (usuario.equals("admin") && password.equals("admin")) {
-                JOptionPane.showMessageDialog(this, "Bienvenido, admin.");
-
+                JOptionPane.showMessageDialog(this, "Bienvenido, admin.","Bienvenido",
+                JOptionPane.INFORMATION_MESSAGE);
                 dispose();
+
+                MenuAdmin menuAdmin = new MenuAdmin();
+                menuAdmin.setVisible(true
+                    
+                );
             } else {
                 JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
             }
