@@ -13,7 +13,7 @@ public class Interfaz extends JFrame implements ActionListener{
     public Interfaz(){
         ventana();
         
-        //labels
+    //labels
             //Noticia
         lblNoticia = new JLabel("NOTICIAS");
         lblNoticia.setForeground(Color.white);
@@ -46,7 +46,7 @@ public class Interfaz extends JFrame implements ActionListener{
         lblNoticia4.setBounds(480, 520, 280, 20);
         add(lblNoticia4);
 
-        //botones
+    //botones
             //login
         btnLogin = new JButton("Login");
         btnLogin.setFont(new Font("Consola", Font.BOLD, 16));
@@ -68,7 +68,7 @@ public class Interfaz extends JFrame implements ActionListener{
         btnAbout.addActionListener(this);
         add(btnAbout);
 
-        //Decoracion
+    //Decoracion
 
             //logo USAC
         ImageIcon logoUsacImport = new ImageIcon("img//logo.png");
@@ -105,6 +105,10 @@ public class Interfaz extends JFrame implements ActionListener{
     //Metodo actionPerformed
     public void actionPerformed(ActionEvent e){
 
+        if (e.getSource() == btnLogin){
+            VentanaLogin login = new VentanaLogin(this);
+            login.setVisible(true);
+        }
     }//fin del metoro actionPerformed
 
      //Metodo para mostrar la ventana
