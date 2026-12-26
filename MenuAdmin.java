@@ -92,13 +92,16 @@ public class MenuAdmin extends JFrame implements ActionListener {
         Object src = e.getSource();
 
         if (src == btnCrearUsuario) {
-            JOptionPane.showMessageDialog(this, "Usuarios -> Crear");
+            GestionUsuario crear = new GestionUsuario("CREAR");
+            crear.setVisible(true);
         } else if (src == btnModificarUsuario) {
-            JOptionPane.showMessageDialog(this, "Usuarios -> Modificar");
+            GestionUsuario editar = new GestionUsuario("EDITAR");
+            editar.setVisible(true);
         } else if (src == btnEliminarUsuario) {
-            JOptionPane.showMessageDialog(this, "Usuarios -> Eliminar");
+            GestionUsuario eliminar = new GestionUsuario("ELIMINAR");
+            eliminar.setVisible(true);
         } else if (src == btnVerUsuarios) {
-            JOptionPane.showMessageDialog(this, "Usuarios -> Ver");
+            new VerUsuarios().setVisible(true);
         } else if (src == btnCrearBiblio) {
             JOptionPane.showMessageDialog(this, "Bibliografía -> Crear");
         } else if (src == btnModificarBiblio) {

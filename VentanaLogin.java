@@ -79,9 +79,8 @@ public class VentanaLogin extends JFrame implements ActionListener{
                 dispose();
 
                 MenuAdmin menuAdmin = new MenuAdmin();
-                menuAdmin.setVisible(true
-                    
-                );
+                menuAdmin.setVisible(true);
+                
             } else {
                 JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
             }
