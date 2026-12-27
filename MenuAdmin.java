@@ -94,22 +94,29 @@ public class MenuAdmin extends JFrame implements ActionListener {
         if (src == btnCrearUsuario) {
             GestionUsuario crear = new GestionUsuario("CREAR");
             crear.setVisible(true);
+
         } else if (src == btnModificarUsuario) {
             GestionUsuario editar = new GestionUsuario("EDITAR");
             editar.setVisible(true);
+        
         } else if (src == btnEliminarUsuario) {
             GestionUsuario eliminar = new GestionUsuario("ELIMINAR");
             eliminar.setVisible(true);
+        
         } else if (src == btnVerUsuarios) {
             new VerUsuarios().setVisible(true);
+        
         } else if (src == btnCrearBiblio) {
-            JOptionPane.showMessageDialog(this, "Bibliografía -> Crear");
+            new CrearBibliografia().setVisible(true);
+        
         } else if (src == btnModificarBiblio) {
-            JOptionPane.showMessageDialog(this, "Bibliografía -> Modificar");
+            new GestionBibliografia("EDITAR").setVisible(true);
+        
         } else if (src == btnEliminarBiblio) {
-            JOptionPane.showMessageDialog(this, "Bibliografía -> Eliminar");
+            new GestionBibliografia("ELIMINAR").setVisible(true);
+        
         } else if (src == btnVerBiblio) {
-            JOptionPane.showMessageDialog(this, "Bibliografía -> Ver");
+            new VerBibliografias().setVisible(true);
         }
     }
 }
