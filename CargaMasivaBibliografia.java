@@ -181,7 +181,7 @@ public class CargaMasivaBibliografia extends JFrame implements ActionListener {
 
                 lotePendiente[totalPendiente] = b;
                 modeloTabla.addRow(new Object[]{
-                    totalPendiente,
+                    totalPendiente + 1,
                     b.getTipoTexto(),
                     b.autor,
                     b.titulo,

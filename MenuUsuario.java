@@ -169,6 +169,7 @@ public class MenuUsuario extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         Object src = e.getSource();
 
+        //boton Logout
         if (src == btnLogout) {
             dispose();
             if (ventanaPrincipal != null) {
@@ -176,29 +177,59 @@ public class MenuUsuario extends JFrame implements ActionListener {
             } else {
                 new VentanaLogin(null).setVisible(true);
             }
+        //Boton Agregar    
         } else if (src == btnAgregar) {
-            JOptionPane.showMessageDialog(this, "Pendiente: asociar bibliografía.");
-        } else if (src == btnEliminar) {
-            JOptionPane.showMessageDialog(this, "Pendiente: quitar bibliografía.");
-        } else if (src == btnBuscar) {
-            JOptionPane.showMessageDialog(this, "Pendiente: buscar por palabra clave.");
+            String msg = AsociarBibliografia.asociar(usuarioActual, txtAutor.getText(),
+                                                    txtTitulo.getText());
+            JOptionPane.showMessageDialog(this, msg);
+        }   
+        //Boton Eliminar
+        else if (src == btnEliminar) {
+            String msg = AsociarBibliografia.eliminar(
+                usuarioActual,
+                txtAutor.getText(),
+                txtTitulo.getText()
+            );
+            JOptionPane.showMessageDialog(this, msg);
+            }
+
+        //Boton Cargar
+        else if (src == btnCargar) {
+            pintarTabla(OrdenarBibliografia.obtenerCatalogoActual());
+
+        //Boton Ordenar
         } else if (src == btnOrdenar) {
-            JOptionPane.showMessageDialog(this, "Pendiente: ordenar tabla.");
-        } else if (src == btnCargar) {
-            cargarCatalogoEnTabla();
+            int criterio = (cmbOrdenar.getSelectedIndex() == 1)
+                ? OrdenarBibliografia.ORDEN_DISPONIBLES_DESC
+                : OrdenarBibliografia.ORDEN_COPIAS_DESC;
+            pintarTabla(OrdenarBibliografia.buscarYOrdenar(txtPalabraClave.getText(), criterio));
+
+        //Boton Buscar
+        } else if (src == btnBuscar) {
+            Bibliografia[] resultados = OrdenarBibliografia.buscarPorPalabraClave(txtPalabraClave.getText());
+            pintarTabla(resultados);
+            if (resultados.length == 0) {
+                JOptionPane.showMessageDialog(this, "No se encontraron bibliografías con esa palabra clave.");
+            }
+        
+        //Boton de Biblioteca Virtual
         } else if (src == btnBibliotecaVirtual) {
-            JOptionPane.showMessageDialog(this, "Pendiente: abrir BibliotecaVirtual.");
+            new BibliotecaVirtual(usuarioActual).setVisible(true);
         }
+
+
     }//fin actionPerformed
 
-    //cargar catalogo en la tabla
-    private void cargarCatalogoEnTabla() {
+    //dibuja la tabla 
+    private void pintarTabla(Bibliografia[] lista) {
         modeloTabla.setRowCount(0);
-        for (int i = 0; i < DatosBibliografia.totalBibliografias; i++) {
-            Bibliografia b = DatosBibliografia.bibliografias[i];
+        if (lista == null) return;
+
+        for (int i = 0; i < lista.length; i++) {
+            Bibliografia b = lista[i];
             if (b != null) {
                 modeloTabla.addRow(new Object[]{
-                    i,
+                    i + 1,
                     b.getTipoTexto(),
                     b.autor,
                     b.titulo,
