@@ -68,8 +68,8 @@ public class BibliotecaVirtual extends JFrame {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            // Fondo estilo enunciado
-            g2.setColor(new Color(204, 118, 0));
+            // Fondo 
+            g2.setColor(new Color(247, 248, 240)); //color fondo
             g2.fillRect(0, 0, getWidth(), getHeight());
             g2.setColor(new Color(15, 45, 140));
             g2.setStroke(new BasicStroke(3f));
@@ -87,7 +87,7 @@ public class BibliotecaVirtual extends JFrame {
             g2.setStroke(new BasicStroke(2.5f));
             g2.drawRect(boxX, boxY, boxW, boxH);
 
-            g2.setColor(new Color(70, 70, 70));
+            g2.setColor(new Color(70, 70, 70)); 
             g2.setFont(new Font("SansSerif", Font.PLAIN, 18));
             g2.drawString("Biblioteca Virtual", boxX + 16, boxY + 30);
 
@@ -97,7 +97,7 @@ public class BibliotecaVirtual extends JFrame {
             g2.setFont(new Font("SansSerif", Font.PLAIN, 18));
             g2.drawString("Usuario: " + nombreUsuario, boxX + 16, boxY + 57);
 
-            // Repisas (8 elementos por fila, igual que el boceto)
+            // Repisas (8 elementos por fila)
             int cols = 8;
             int total = libros.length;
             int filas = Math.max(2, (total + cols - 1) / cols);
@@ -115,9 +115,9 @@ public class BibliotecaVirtual extends JFrame {
             for (int f = 0; f < filas; f++) {
                 int y = inicioY + f * (repisaH + repisaGap);
 
-                g2.setColor(new Color(204, 162, 42));
+                g2.setColor(new Color(122, 170, 206));
                 g2.fillRect(repisaX, y, repisaW, repisaH);
-                g2.setColor(new Color(35, 25, 10));
+                g2.setColor(new Color(48, 75, 142));
                 g2.setStroke(new BasicStroke(2.5f));
                 g2.drawRect(repisaX, y, repisaW, repisaH);
 

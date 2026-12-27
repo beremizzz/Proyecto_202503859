@@ -108,7 +108,19 @@ public class Interfaz extends JFrame implements ActionListener{
         if (e.getSource() == btnLogin){
             VentanaLogin login = new VentanaLogin(this);
             login.setVisible(true);
+        } else if (e.getSource() == btnLogout) {
+            dispose();
+            System.exit(0);
+        } else if (e.getSource() == btnAbout) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Proyecto Único de IPC1\nCarlos Cocón - 202503859",
+                "Acerca de",
+                JOptionPane.INFORMATION_MESSAGE
+            );
         }
+
+
     }//fin del metoro actionPerformed
 
      //Metodo para mostrar la ventana
