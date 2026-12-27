@@ -69,20 +69,32 @@ public class VentanaLogin extends JFrame implements ActionListener{
             txtPassword.setText("");
         }
         else if (e.getSource() == btnIngresar) {
-            String usuario = txtUsuario.getText().trim();
-            String password = new String(txtPassword.getPassword());
+            String usuario = txtUsuario.getText().trim(); //obtenemos Usuario
+            String password = new String(txtPassword.getPassword()); //Obtenemos pasword
 
-            // Validación base: admin / admin
-            if (usuario.equals("admin") && password.equals("admin")) {
-                JOptionPane.showMessageDialog(this, "Bienvenido, admin.","Bienvenido",
-                JOptionPane.INFORMATION_MESSAGE);
-                dispose();
+            Usuario encontrado = null;
+            for (int i = 0; i < DatosUsuario.totalUsuarios; i++) {
+                Usuario u = DatosUsuario.usuarios[i];
+                if (u != null && u.user.equals(usuario) && u.pass.equals(password)) {
+                    encontrado = u;
+                    break;
+                }
+            }
 
+            if (encontrado == null) {
+                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            JOptionPane.showMessageDialog(this, "Bienvenido, " + encontrado.user + ".", "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+
+            if ("ADMIN".equalsIgnoreCase(encontrado.rol)) {
                 MenuAdmin menuAdmin = new MenuAdmin();
                 menuAdmin.setVisible(true);
-                
             } else {
-                JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
+                // Aquí abres tu pantalla de usuario normal cuando la crees (ej. MenuUsuario)
+                JOptionPane.showMessageDialog(this, "Módulo de usuario normal pendiente.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
             }
         }
     }
