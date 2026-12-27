@@ -93,8 +93,10 @@ public class VentanaLogin extends JFrame implements ActionListener{
                 MenuAdmin menuAdmin = new MenuAdmin();
                 menuAdmin.setVisible(true);
             } else {
-                // Aquí abres tu pantalla de usuario normal cuando la crees (ej. MenuUsuario)
-                JOptionPane.showMessageDialog(this, "Módulo de usuario normal pendiente.", "Aviso", JOptionPane.INFORMATION_MESSAGE);
+                
+                MenuUsuario menuUsuario = new MenuUsuario(encontrado, null);
+                menuUsuario.setVisible(true);
+
             }
         }
     }
